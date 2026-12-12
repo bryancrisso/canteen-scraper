@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Canteen Nutrition Menu Scraper on weekday mornings
+
+[Timer]
+OnCalendar=Mon..Fri 07:30:00
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

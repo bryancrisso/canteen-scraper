@@ -1,4 +1,5 @@
 from typing import Protocol
+
 from canteen.models import MenuItem, StatusLevel
 
 

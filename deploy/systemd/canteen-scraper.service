@@ -1,0 +1,11 @@
+[Unit]
+Description=Canteen Nutrition Menu Scraper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=admin
+WorkingDirectory=/opt/scrapers/canteen
+EnvironmentFile=/opt/scrapers/secrets/.env
+ExecStart=/home/admin/.local/bin/uv run --project /opt/scrapers/canteen canteen-sync

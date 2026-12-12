@@ -1,4 +1,5 @@
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 StatusLevel = Literal["ok", "info", "warn", "error"]
@@ -7,7 +8,7 @@ StatusLevel = Literal["ok", "info", "warn", "error"]
 class MenuItem(BaseModel):
     model_config = ConfigDict(frozen=True, str_strip_whitespace=True)
 
-    date = str  # ISO format: YYYY-MM-DD
+    date: str  # ISO format: YYYY-MM-DD
     meal_period: str  # e.g. Breakfast, Lunch
     category: str  # e.g. Mains, Sides
     dish_name: str
@@ -16,6 +17,21 @@ class MenuItem(BaseModel):
     carbs_g: float | None = None
     fat_g: float | None = None
     allergens: list[str] = Field(default_factory=list)
+
+    def __hash__(self) -> int:
+        return hash(
+            (
+                self.date,
+                self.meal_period,
+                self.category,
+                self.dish_name,
+                self.calories_kcal,
+                self.protein_g,
+                self.carbs_g,
+                self.fat_g,
+                tuple(self.allergens),
+            )
+        )
 
     @classmethod
     def sheet_headers(cls) -> list[str]:

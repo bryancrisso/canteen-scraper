@@ -1,4 +1,5 @@
 from datetime import date
+
 import structlog
 
 from canteen.models import MenuItem
